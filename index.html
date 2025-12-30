@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Security Warning</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#000;color:#00ff88;
+  font-family:-apple-system,BlinkMacSystemFont,monospace;
+  padding:20px; overflow:hidden;
+}
+
+/* Üst uyarı */
+.header{
+  color:#ff3b3b;font-size:24px;font-weight:bold;
+  margin-bottom:15px;animation:blink 1s infinite
+}
+@keyframes blink{50%{opacity:0}}
+
+.log{font-size:14px;line-height:1.6}
+
+/* Progress */
+.progress-box{margin:20px 0}
+.progress{width:100%;height:12px;background:#111;border:1px solid #00ff88}
+.bar{height:100%;width:0;background:#00ff88;transition:width .4s}
+
+/* Konum */
+.location{
+  margin-top:20px;padding:15px;border:1px solid #ff3b3b;
+  color:#ff3b3b;font-size:18px;font-weight:bold
+}
+
+.warning{margin-top:15px;color:#ffb300;font-size:14px}
+.countdown{margin-top:15px;color:#ff3b3b;font-size:20px}
+
+/* Sağ alt imza – YANIP SÖNEN */
+.signature{
+  position:fixed;right:10px;bottom:10px;text-align:right;
+  color:#ff3b3b;font-size:13px;
+  animation:pulse 0.9s infinite
+}
+.signature span{display:block;font-size:11px;color:#aaa}
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.2}
+}
+
+/* Kilit katmanı */
+.lock{
+  position:fixed;inset:0;display:none;
+  background:rgba(0,0,0,.92);
+  align-items:center;justify-content:center;text-align:center;
+  z-index:5
+}
+.lock h2{color:#ff3b3b;font-size:26px;margin-bottom:10px}
+.lock p{color:#ccc}
+
+/* Şaka overlay */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.97);
+  display:none;align-items:center;justify-content:center;
+  text-align:center;padding:30px;z-index:10
+}
+.overlay h1{color:#00ff88;font-size:30px;margin-bottom:15px}
+.overlay p{font-size:17px;color:#ccc}
+</style>
+</head>
+
+<body>
+
+<div class="header">⚠️ KRİTİK GÜVENLİK İHLALİ</div>
+
+<div class="log" id="log">
+[✓] Sistem başlatıldı<br>
+[✓] Güvenlik modülü yüklendi<br>
+[!] Yetkisiz erişim algılandı<br>
+[!] Konum doğrulaması yapılıyor...<br>
+</div>
+
+<div class="progress-box">
+  <div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<div class="location">
+KONUMLAŞTIRILDI:<br><br>
+Merkez Mah. Şehit Sezgin Burak CANTÜRK Cad.<br>
+Bina No: 15/2<br>
+Hani / Diyarbakır
+</div>
+
+<div class="warning">
+• Cihaz: iPhone 16 Pro<br>
+• Durum: Yüksek Risk<br>
+• İşlem: Veri analizi devam ediyor<br>
+• Sayfayı kapatmaya ÇALIŞMAYIN
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<div class="signature">
+iPhone 16 Pro hacklendi
+<span>ByKürdo</span>
+</div>
+
+<!-- Kilit -->
+<div class="lock" id="lock">
+  <div>
+    <h2>⛔ SİSTEM KİLİTLENDİ</h2>
+    <p>Güvenlik işlemi tamamlanana kadar dokunma devre dışı.</p>
+  </div>
+</div>
+
+<!-- Şaka -->
+<div class="overlay" id="overlay">
+  <div>
+    <h1>😂 ŞAKA!</h1>
+    <p>Rahat ol 😄<br><br>Bu sayfa tamamen zararsız bir şakadır.</p>
+  </div>
+</div>
+
+<script>
+// Ses & titreşim (zararsız)
+const beep=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=");
+const vibrate=()=>navigator.vibrate&&navigator.vibrate([200,100,200]);
+
+// Çıkış uyarısı
+window.onbeforeunload=()=> "⚠️ Güvenlik işlemi devam ediyor. Sayfayı kapatmayın!";
+
+const log=document.getElementById("log");
+const bar=document.getElementById("bar");
+const overlay=document.getElementById("overlay");
+const countdownEl=document.getElementById("countdown");
+const lock=document.getElementById("lock");
+
+let progress=0;
+const messages=[
+ "[!] Dosya izinleri taranıyor...",
+ "[!] Ağ bağlantıları çözümleniyor...",
+ "[!] Cihaz kimliği doğrulanıyor...",
+ "[!] Güvenlik açığı onaylandı!",
+ "[!] Yetki yükseltme başlatıldı..."
+];
+let i=0;
+
+beep.play(); vibrate();
+
+// Progress
+const interval=setInterval(()=>{
+  if(progress<100){
+    progress+=Math.floor(Math.random()*8)+6;
+    progress=Math.min(progress,100);
+    bar.style.width=progress+"%";
+    if(i<messages.length){log.innerHTML+=messages[i++]+"<br>"}
+    beep.play(); vibrate();
+  }
+},700);
+
+// 40 sn sayaç
+let time=40;
+countdownEl.textContent="İşlem süresi: "+time+" sn";
+
+// 20. saniyede kilitle
+const lockAt=20;
+
+const timer=setInterval(()=>{
+  time--;
+  countdownEl.textContent="İşlem süresi: "+time+" sn";
+  beep.play(); vibrate();
+
+  if(time===lockAt){
+    lock.style.display="flex";
+    document.body.style.pointerEvents="none"; // dokunma kilidi
+    lock.style.pointerEvents="auto";
+  }
+
+  if(time<=0){
+    clearInterval(timer); clearInterval(interval);
+    overlay.style.display="flex";
+    lock.style.display="none";
+    document.body.style.pointerEvents="auto";
+    window.onbeforeunload=null;
+  }
+},1000);
+</script>
+
+</body>
+</html>
